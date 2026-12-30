@@ -1,0 +1,516 @@
+{
+  "spec_version": "0.1.0",
+  "valid": [
+    {
+      "id": "empty",
+      "description": "No holds: turns the wall off",
+      "grid": "standard",
+      "flags": [],
+      "holds": [],
+      "frame": "l##",
+      "chunks": [
+        "l##"
+      ]
+    },
+    {
+      "id": "single-hold",
+      "description": "A one-hold frame",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "start" }
+      ],
+      "frame": "l#S0#",
+      "chunks": [
+        "l#S0#"
+      ]
+    },
+    {
+      "id": "core-types",
+      "description": "Start, move and end",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "start" },
+        { "position": "F18", "type": "move" },
+        { "position": "K18", "type": "end" }
+      ],
+      "frame": "l#S0,P90,E197#",
+      "chunks": [
+        "l#S0,P90,E197#"
+      ]
+    },
+    {
+      "id": "only-moves",
+      "description": "A start or end hold is not required",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "move" },
+        { "position": "A2", "type": "move" }
+      ],
+      "frame": "l#P0,P1#",
+      "chunks": [
+        "l#P0,P1#"
+      ]
+    },
+    {
+      "id": "sorted-output",
+      "description": "Holds are emitted in ascending index order, whatever the input order",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "K18", "type": "end" },
+        { "position": "B1", "type": "move" },
+        { "position": "A1", "type": "start" },
+        { "position": "B18", "type": "move" }
+      ],
+      "frame": "l#S0,P18,P35,E197#",
+      "chunks": [
+        "l#S0,P18,P35,E197#"
+      ]
+    },
+    {
+      "id": "serpentine-corners",
+      "description": "Every corner of the first two and the last column",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "move" },
+        { "position": "A18", "type": "move" },
+        { "position": "B18", "type": "move" },
+        { "position": "B1", "type": "move" },
+        { "position": "K1", "type": "move" },
+        { "position": "K18", "type": "move" }
+      ],
+      "frame": "l#P0,P17,P18,P35,P180,P197#",
+      "chunks": [
+        "l#P0,P17,P18,P35,P18",
+        "0,P197#"
+      ]
+    },
+    {
+      "id": "extended-types",
+      "description": "Left, right, match and foot",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "left" },
+        { "position": "A2", "type": "right" },
+        { "position": "A3", "type": "match" },
+        { "position": "A4", "type": "foot" }
+      ],
+      "frame": "l#L0,R1,M2,F3#",
+      "chunks": [
+        "l#L0,R1,M2,F3#"
+      ]
+    },
+    {
+      "id": "mini-grid",
+      "description": "The Mini has 12 rows, which changes every index after column A",
+      "grid": "mini",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "start" },
+        { "position": "B12", "type": "move" },
+        { "position": "K12", "type": "end" }
+      ],
+      "frame": "l#S0,P12,E131#",
+      "chunks": [
+        "l#S0,P12,E131#"
+      ]
+    },
+    {
+      "id": "flag-additional",
+      "description": "The D flag",
+      "grid": "standard",
+      "flags": ["D"],
+      "holds": [
+        { "position": "A1", "type": "start" },
+        { "position": "K18", "type": "end" }
+      ],
+      "frame": "~D*l#S0,E197#",
+      "chunks": [
+        "~D*l#S0,E197#"
+      ]
+    },
+    {
+      "id": "flags-combined",
+      "description": "Several flags, comma separated",
+      "grid": "mini",
+      "flags": ["D", "M"],
+      "holds": [
+        { "position": "A1", "type": "start" },
+        { "position": "K12", "type": "end" }
+      ],
+      "frame": "~D,M*l#S0,E131#",
+      "chunks": [
+        "~D,M*l#S0,E131#"
+      ]
+    },
+    {
+      "id": "exactly-20-bytes",
+      "description": "A frame that fills one chunk exactly",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "move" },
+        { "position": "A2", "type": "move" },
+        { "position": "A3", "type": "move" },
+        { "position": "A4", "type": "move" },
+        { "position": "A5", "type": "move" },
+        { "position": "A6", "type": "move" }
+      ],
+      "frame": "l#P0,P1,P2,P3,P4,P5#",
+      "chunks": [
+        "l#P0,P1,P2,P3,P4,P5#"
+      ]
+    },
+    {
+      "id": "two-chunks",
+      "description": "A chunk boundary can fall inside a hold",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "F18", "type": "move" },
+        { "position": "F17", "type": "move" },
+        { "position": "F16", "type": "move" },
+        { "position": "F15", "type": "move" },
+        { "position": "F14", "type": "move" }
+      ],
+      "frame": "l#P90,P91,P92,P93,P94#",
+      "chunks": [
+        "l#P90,P91,P92,P93,P9",
+        "4#"
+      ]
+    },
+    {
+      "id": "three-chunks",
+      "description": "Eleven holds, one per column: the densest frame that was streamed at length",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A9", "type": "move" },
+        { "position": "B9", "type": "move" },
+        { "position": "C9", "type": "move" },
+        { "position": "D9", "type": "move" },
+        { "position": "E9", "type": "move" },
+        { "position": "F9", "type": "move" },
+        { "position": "G9", "type": "move" },
+        { "position": "H9", "type": "move" },
+        { "position": "I9", "type": "move" },
+        { "position": "J9", "type": "move" },
+        { "position": "K9", "type": "move" }
+      ],
+      "frame": "l#P8,P27,P44,P63,P80,P99,P116,P135,P152,P171,P188#",
+      "chunks": [
+        "l#P8,P27,P44,P63,P80",
+        ",P99,P116,P135,P152,",
+        "P171,P188#"
+      ]
+    },
+    {
+      "id": "full-wall",
+      "description": "All 198 holds",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "move" },
+        { "position": "A2", "type": "move" },
+        { "position": "A3", "type": "move" },
+        { "position": "A4", "type": "move" },
+        { "position": "A5", "type": "move" },
+        { "position": "A6", "type": "move" },
+        { "position": "A7", "type": "move" },
+        { "position": "A8", "type": "move" },
+        { "position": "A9", "type": "move" },
+        { "position": "A10", "type": "move" },
+        { "position": "A11", "type": "move" },
+        { "position": "A12", "type": "move" },
+        { "position": "A13", "type": "move" },
+        { "position": "A14", "type": "move" },
+        { "position": "A15", "type": "move" },
+        { "position": "A16", "type": "move" },
+        { "position": "A17", "type": "move" },
+        { "position": "A18", "type": "move" },
+        { "position": "B18", "type": "move" },
+        { "position": "B17", "type": "move" },
+        { "position": "B16", "type": "move" },
+        { "position": "B15", "type": "move" },
+        { "position": "B14", "type": "move" },
+        { "position": "B13", "type": "move" },
+        { "position": "B12", "type": "move" },
+        { "position": "B11", "type": "move" },
+        { "position": "B10", "type": "move" },
+        { "position": "B9", "type": "move" },
+        { "position": "B8", "type": "move" },
+        { "position": "B7", "type": "move" },
+        { "position": "B6", "type": "move" },
+        { "position": "B5", "type": "move" },
+        { "position": "B4", "type": "move" },
+        { "position": "B3", "type": "move" },
+        { "position": "B2", "type": "move" },
+        { "position": "B1", "type": "move" },
+        { "position": "C1", "type": "move" },
+        { "position": "C2", "type": "move" },
+        { "position": "C3", "type": "move" },
+        { "position": "C4", "type": "move" },
+        { "position": "C5", "type": "move" },
+        { "position": "C6", "type": "move" },
+        { "position": "C7", "type": "move" },
+        { "position": "C8", "type": "move" },
+        { "position": "C9", "type": "move" },
+        { "position": "C10", "type": "move" },
+        { "position": "C11", "type": "move" },
+        { "position": "C12", "type": "move" },
+        { "position": "C13", "type": "move" },
+        { "position": "C14", "type": "move" },
+        { "position": "C15", "type": "move" },
+        { "position": "C16", "type": "move" },
+        { "position": "C17", "type": "move" },
+        { "position": "C18", "type": "move" },
+        { "position": "D18", "type": "move" },
+        { "position": "D17", "type": "move" },
+        { "position": "D16", "type": "move" },
+        { "position": "D15", "type": "move" },
+        { "position": "D14", "type": "move" },
+        { "position": "D13", "type": "move" },
+        { "position": "D12", "type": "move" },
+        { "position": "D11", "type": "move" },
+        { "position": "D10", "type": "move" },
+        { "position": "D9", "type": "move" },
+        { "position": "D8", "type": "move" },
+        { "position": "D7", "type": "move" },
+        { "position": "D6", "type": "move" },
+        { "position": "D5", "type": "move" },
+        { "position": "D4", "type": "move" },
+        { "position": "D3", "type": "move" },
+        { "position": "D2", "type": "move" },
+        { "position": "D1", "type": "move" },
+        { "position": "E1", "type": "move" },
+        { "position": "E2", "type": "move" },
+        { "position": "E3", "type": "move" },
+        { "position": "E4", "type": "move" },
+        { "position": "E5", "type": "move" },
+        { "position": "E6", "type": "move" },
+        { "position": "E7", "type": "move" },
+        { "position": "E8", "type": "move" },
+        { "position": "E9", "type": "move" },
+        { "position": "E10", "type": "move" },
+        { "position": "E11", "type": "move" },
+        { "position": "E12", "type": "move" },
+        { "position": "E13", "type": "move" },
+        { "position": "E14", "type": "move" },
+        { "position": "E15", "type": "move" },
+        { "position": "E16", "type": "move" },
+        { "position": "E17", "type": "move" },
+        { "position": "E18", "type": "move" },
+        { "position": "F18", "type": "move" },
+        { "position": "F17", "type": "move" },
+        { "position": "F16", "type": "move" },
+        { "position": "F15", "type": "move" },
+        { "position": "F14", "type": "move" },
+        { "position": "F13", "type": "move" },
+        { "position": "F12", "type": "move" },
+        { "position": "F11", "type": "move" },
+        { "position": "F10", "type": "move" },
+        { "position": "F9", "type": "move" },
+        { "position": "F8", "type": "move" },
+        { "position": "F7", "type": "move" },
+        { "position": "F6", "type": "move" },
+        { "position": "F5", "type": "move" },
+        { "position": "F4", "type": "move" },
+        { "position": "F3", "type": "move" },
+        { "position": "F2", "type": "move" },
+        { "position": "F1", "type": "move" },
+        { "position": "G1", "type": "move" },
+        { "position": "G2", "type": "move" },
+        { "position": "G3", "type": "move" },
+        { "position": "G4", "type": "move" },
+        { "position": "G5", "type": "move" },
+        { "position": "G6", "type": "move" },
+        { "position": "G7", "type": "move" },
+        { "position": "G8", "type": "move" },
+        { "position": "G9", "type": "move" },
+        { "position": "G10", "type": "move" },
+        { "position": "G11", "type": "move" },
+        { "position": "G12", "type": "move" },
+        { "position": "G13", "type": "move" },
+        { "position": "G14", "type": "move" },
+        { "position": "G15", "type": "move" },
+        { "position": "G16", "type": "move" },
+        { "position": "G17", "type": "move" },
+        { "position": "G18", "type": "move" },
+        { "position": "H18", "type": "move" },
+        { "position": "H17", "type": "move" },
+        { "position": "H16", "type": "move" },
+        { "position": "H15", "type": "move" },
+        { "position": "H14", "type": "move" },
+        { "position": "H13", "type": "move" },
+        { "position": "H12", "type": "move" },
+        { "position": "H11", "type": "move" },
+        { "position": "H10", "type": "move" },
+        { "position": "H9", "type": "move" },
+        { "position": "H8", "type": "move" },
+        { "position": "H7", "type": "move" },
+        { "position": "H6", "type": "move" },
+        { "position": "H5", "type": "move" },
+        { "position": "H4", "type": "move" },
+        { "position": "H3", "type": "move" },
+        { "position": "H2", "type": "move" },
+        { "position": "H1", "type": "move" },
+        { "position": "I1", "type": "move" },
+        { "position": "I2", "type": "move" },
+        { "position": "I3", "type": "move" },
+        { "position": "I4", "type": "move" },
+        { "position": "I5", "type": "move" },
+        { "position": "I6", "type": "move" },
+        { "position": "I7", "type": "move" },
+        { "position": "I8", "type": "move" },
+        { "position": "I9", "type": "move" },
+        { "position": "I10", "type": "move" },
+        { "position": "I11", "type": "move" },
+        { "position": "I12", "type": "move" },
+        { "position": "I13", "type": "move" },
+        { "position": "I14", "type": "move" },
+        { "position": "I15", "type": "move" },
+        { "position": "I16", "type": "move" },
+        { "position": "I17", "type": "move" },
+        { "position": "I18", "type": "move" },
+        { "position": "J18", "type": "move" },
+        { "position": "J17", "type": "move" },
+        { "position": "J16", "type": "move" },
+        { "position": "J15", "type": "move" },
+        { "position": "J14", "type": "move" },
+        { "position": "J13", "type": "move" },
+        { "position": "J12", "type": "move" },
+        { "position": "J11", "type": "move" },
+        { "position": "J10", "type": "move" },
+        { "position": "J9", "type": "move" },
+        { "position": "J8", "type": "move" },
+        { "position": "J7", "type": "move" },
+        { "position": "J6", "type": "move" },
+        { "position": "J5", "type": "move" },
+        { "position": "J4", "type": "move" },
+        { "position": "J3", "type": "move" },
+        { "position": "J2", "type": "move" },
+        { "position": "J1", "type": "move" },
+        { "position": "K1", "type": "move" },
+        { "position": "K2", "type": "move" },
+        { "position": "K3", "type": "move" },
+        { "position": "K4", "type": "move" },
+        { "position": "K5", "type": "move" },
+        { "position": "K6", "type": "move" },
+        { "position": "K7", "type": "move" },
+        { "position": "K8", "type": "move" },
+        { "position": "K9", "type": "move" },
+        { "position": "K10", "type": "move" },
+        { "position": "K11", "type": "move" },
+        { "position": "K12", "type": "move" },
+        { "position": "K13", "type": "move" },
+        { "position": "K14", "type": "move" },
+        { "position": "K15", "type": "move" },
+        { "position": "K16", "type": "move" },
+        { "position": "K17", "type": "move" },
+        { "position": "K18", "type": "move" }
+      ],
+      "frame": "l#P0,P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15,P16,P17,P18,P19,P20,P21,P22,P23,P24,P25,P26,P27,P28,P29,P30,P31,P32,P33,P34,P35,P36,P37,P38,P39,P40,P41,P42,P43,P44,P45,P46,P47,P48,P49,P50,P51,P52,P53,P54,P55,P56,P57,P58,P59,P60,P61,P62,P63,P64,P65,P66,P67,P68,P69,P70,P71,P72,P73,P74,P75,P76,P77,P78,P79,P80,P81,P82,P83,P84,P85,P86,P87,P88,P89,P90,P91,P92,P93,P94,P95,P96,P97,P98,P99,P100,P101,P102,P103,P104,P105,P106,P107,P108,P109,P110,P111,P112,P113,P114,P115,P116,P117,P118,P119,P120,P121,P122,P123,P124,P125,P126,P127,P128,P129,P130,P131,P132,P133,P134,P135,P136,P137,P138,P139,P140,P141,P142,P143,P144,P145,P146,P147,P148,P149,P150,P151,P152,P153,P154,P155,P156,P157,P158,P159,P160,P161,P162,P163,P164,P165,P166,P167,P168,P169,P170,P171,P172,P173,P174,P175,P176,P177,P178,P179,P180,P181,P182,P183,P184,P185,P186,P187,P188,P189,P190,P191,P192,P193,P194,P195,P196,P197#",
+      "chunks": [
+        "l#P0,P1,P2,P3,P4,P5,",
+        "P6,P7,P8,P9,P10,P11,",
+        "P12,P13,P14,P15,P16,",
+        "P17,P18,P19,P20,P21,",
+        "P22,P23,P24,P25,P26,",
+        "P27,P28,P29,P30,P31,",
+        "P32,P33,P34,P35,P36,",
+        "P37,P38,P39,P40,P41,",
+        "P42,P43,P44,P45,P46,",
+        "P47,P48,P49,P50,P51,",
+        "P52,P53,P54,P55,P56,",
+        "P57,P58,P59,P60,P61,",
+        "P62,P63,P64,P65,P66,",
+        "P67,P68,P69,P70,P71,",
+        "P72,P73,P74,P75,P76,",
+        "P77,P78,P79,P80,P81,",
+        "P82,P83,P84,P85,P86,",
+        "P87,P88,P89,P90,P91,",
+        "P92,P93,P94,P95,P96,",
+        "P97,P98,P99,P100,P10",
+        "1,P102,P103,P104,P10",
+        "5,P106,P107,P108,P10",
+        "9,P110,P111,P112,P11",
+        "3,P114,P115,P116,P11",
+        "7,P118,P119,P120,P12",
+        "1,P122,P123,P124,P12",
+        "5,P126,P127,P128,P12",
+        "9,P130,P131,P132,P13",
+        "3,P134,P135,P136,P13",
+        "7,P138,P139,P140,P14",
+        "1,P142,P143,P144,P14",
+        "5,P146,P147,P148,P14",
+        "9,P150,P151,P152,P15",
+        "3,P154,P155,P156,P15",
+        "7,P158,P159,P160,P16",
+        "1,P162,P163,P164,P16",
+        "5,P166,P167,P168,P16",
+        "9,P170,P171,P172,P17",
+        "3,P174,P175,P176,P17",
+        "7,P178,P179,P180,P18",
+        "1,P182,P183,P184,P18",
+        "5,P186,P187,P188,P18",
+        "9,P190,P191,P192,P19",
+        "3,P194,P195,P196,P19",
+        "7#"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "id": "duplicate-position",
+      "description": "The same hold twice with the same type",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "move" },
+        { "position": "A1", "type": "move" }
+      ]
+    },
+    {
+      "id": "conflicting-types",
+      "description": "The same hold with two types",
+      "grid": "standard",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "start" },
+        { "position": "A1", "type": "end" }
+      ]
+    },
+    {
+      "id": "position-outside-grid",
+      "description": "Row 13 does not exist on a Mini",
+      "grid": "mini",
+      "flags": [],
+      "holds": [
+        { "position": "A13", "type": "move" }
+      ]
+    },
+    {
+      "id": "lowercase-flag",
+      "description": "Flags are uppercase letters",
+      "grid": "standard",
+      "flags": ["d"],
+      "holds": [
+        { "position": "A1", "type": "move" }
+      ]
+    },
+    {
+      "id": "long-flag",
+      "description": "A flag is one letter",
+      "grid": "standard",
+      "flags": ["DM"],
+      "holds": [
+        { "position": "A1", "type": "move" }
+      ]
+    }
+  ]
+}

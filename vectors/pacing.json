@@ -1,0 +1,80 @@
+{
+  "spec_version": "0.1.0",
+  "parameters": {
+    "chunks_per_second": 18,
+    "burst_chunks": 3,
+    "oversize_interval_ms": 1000
+  },
+  "tolerance_ms": 0.01,
+  "cases": [
+    {
+      "id": "streaming",
+      "description": "Three-chunk frames requested as fast as possible run at 6 frames per second",
+      "frames": [
+        { "at_ms": 0, "chunks": 3, "start_ms": 0.0 },
+        { "at_ms": 0, "chunks": 3, "start_ms": 166.667 },
+        { "at_ms": 0, "chunks": 3, "start_ms": 333.333 },
+        { "at_ms": 0, "chunks": 3, "start_ms": 500.0 },
+        { "at_ms": 0, "chunks": 3, "start_ms": 666.667 },
+        { "at_ms": 0, "chunks": 3, "start_ms": 833.333 },
+        { "at_ms": 0, "chunks": 3, "start_ms": 1000.0 }
+      ]
+    },
+    {
+      "id": "slow-sender",
+      "description": "A sender below the limit is never delayed",
+      "frames": [
+        { "at_ms": 0, "chunks": 3, "start_ms": 0.0 },
+        { "at_ms": 200, "chunks": 3, "start_ms": 200.0 },
+        { "at_ms": 400, "chunks": 3, "start_ms": 400.0 }
+      ]
+    },
+    {
+      "id": "no-credit",
+      "description": "A pause does not entitle the sender to a burst",
+      "frames": [
+        { "at_ms": 0, "chunks": 3, "start_ms": 0.0 },
+        { "at_ms": 5000, "chunks": 3, "start_ms": 5000.0 },
+        { "at_ms": 5000, "chunks": 3, "start_ms": 5166.667 },
+        { "at_ms": 5000, "chunks": 3, "start_ms": 5333.333 }
+      ]
+    },
+    {
+      "id": "small-frames",
+      "description": "Smaller frames can follow each other sooner",
+      "frames": [
+        { "at_ms": 0, "chunks": 1, "start_ms": 0.0 },
+        { "at_ms": 0, "chunks": 1, "start_ms": 55.556 },
+        { "at_ms": 0, "chunks": 2, "start_ms": 111.111 },
+        { "at_ms": 0, "chunks": 1, "start_ms": 222.222 }
+      ]
+    },
+    {
+      "id": "oversize-floor",
+      "description": "A frame of 4 to 18 chunks is followed by one second",
+      "frames": [
+        { "at_ms": 0, "chunks": 4, "start_ms": 0.0 },
+        { "at_ms": 0, "chunks": 3, "start_ms": 1000.0 },
+        { "at_ms": 0, "chunks": 18, "start_ms": 1166.667 },
+        { "at_ms": 0, "chunks": 1, "start_ms": 2166.667 }
+      ]
+    },
+    {
+      "id": "full-wall",
+      "description": "Beyond 18 chunks the chunk rate dominates",
+      "frames": [
+        { "at_ms": 0, "chunks": 45, "start_ms": 0.0 },
+        { "at_ms": 0, "chunks": 1, "start_ms": 2500.0 }
+      ]
+    },
+    {
+      "id": "partial-wait",
+      "description": "Time that has already passed counts",
+      "frames": [
+        { "at_ms": 0, "chunks": 6, "start_ms": 0.0 },
+        { "at_ms": 400, "chunks": 1, "start_ms": 1000.0 },
+        { "at_ms": 1010, "chunks": 1, "start_ms": 1055.556 }
+      ]
+    }
+  ]
+}

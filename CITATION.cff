@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this specification, please cite it as below.
+type: software
+title: MoonBoard LED protocol
+version: 0.1.0
+date-released: 2026-12-30
+authors:
+  - family-names: Della Mea
+    given-names: Michele
+license: CC-BY-4.0
+repository-code: https://github.com/ArcaneDiver/moonboard-protocol

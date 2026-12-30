@@ -1,0 +1,205 @@
+{
+  "spec_version": "0.1.0",
+  "valid": [
+    {
+      "id": "empty",
+      "description": "The clear frame",
+      "grid": "standard",
+      "frame": "l##",
+      "flags": [],
+      "holds": []
+    },
+    {
+      "id": "canonical",
+      "description": "A sorted frame",
+      "grid": "standard",
+      "frame": "l#S0,P90,E197#",
+      "flags": [],
+      "holds": [
+        { "position": "A1", "type": "start" },
+        { "position": "F18", "type": "move" },
+        { "position": "K18", "type": "end" }
+      ]
+    },
+    {
+      "id": "unsorted",
+      "description": "Order is kept when it is not canonical",
+      "grid": "standard",
+      "frame": "l#E197,S0,P90#",
+      "flags": [],
+      "holds": [
+        { "position": "K18", "type": "end" },
+        { "position": "A1", "type": "start" },
+        { "position": "F18", "type": "move" }
+      ]
+    },
+    {
+      "id": "published-example",
+      "description": "The example in the first public notes on the protocol",
+      "grid": "standard",
+      "frame": "l#S5,P9,P13,E18#",
+      "flags": [],
+      "holds": [
+        { "position": "A6", "type": "start" },
+        { "position": "A10", "type": "move" },
+        { "position": "A14", "type": "move" },
+        { "position": "B18", "type": "end" }
+      ]
+    },
+    {
+      "id": "extended-types",
+      "description": "All the extended types on a Mini, with a flag",
+      "grid": "mini",
+      "frame": "~M*l#S103,E131,L115,R0,F1,M2#",
+      "flags": ["M"],
+      "holds": [
+        { "position": "I8", "type": "start" },
+        { "position": "K12", "type": "end" },
+        { "position": "J5", "type": "left" },
+        { "position": "A1", "type": "right" },
+        { "position": "A2", "type": "foot" },
+        { "position": "A3", "type": "match" }
+      ]
+    },
+    {
+      "id": "two-flags",
+      "description": "Comma-separated flags",
+      "grid": "standard",
+      "frame": "~D,M*l#S0#",
+      "flags": ["D", "M"],
+      "holds": [
+        { "position": "A1", "type": "start" }
+      ]
+    },
+    {
+      "id": "flag-without-holds",
+      "description": "Flags on an empty frame",
+      "grid": "standard",
+      "frame": "~D*l##",
+      "flags": ["D"],
+      "holds": []
+    }
+  ],
+  "malformed": [
+    {
+      "id": "empty-string",
+      "description": "Nothing at all",
+      "grid": "standard",
+      "frame": ""
+    },
+    {
+      "id": "missing-end",
+      "description": "No final #",
+      "grid": "standard",
+      "frame": "l#S0"
+    },
+    {
+      "id": "missing-start",
+      "description": "No l#",
+      "grid": "standard",
+      "frame": "S0#"
+    },
+    {
+      "id": "uppercase-prefix",
+      "description": "The prefix is a lowercase L",
+      "grid": "standard",
+      "frame": "L#S0#"
+    },
+    {
+      "id": "digit-prefix",
+      "description": "The prefix is not the digit one",
+      "grid": "standard",
+      "frame": "1#S0#"
+    },
+    {
+      "id": "unknown-type",
+      "description": "X is not a hold type",
+      "grid": "standard",
+      "frame": "l#X0#"
+    },
+    {
+      "id": "lowercase-type",
+      "description": "Types are uppercase",
+      "grid": "standard",
+      "frame": "l#s0#"
+    },
+    {
+      "id": "missing-index",
+      "description": "A type without an index",
+      "grid": "standard",
+      "frame": "l#S#"
+    },
+    {
+      "id": "leading-zero",
+      "description": "Indices have no leading zeros",
+      "grid": "standard",
+      "frame": "l#S05#"
+    },
+    {
+      "id": "trailing-comma",
+      "description": "An empty hold at the end",
+      "grid": "standard",
+      "frame": "l#S0,#"
+    },
+    {
+      "id": "double-comma",
+      "description": "An empty hold in the middle",
+      "grid": "standard",
+      "frame": "l#S0,,E1#"
+    },
+    {
+      "id": "space",
+      "description": "Spaces are not allowed",
+      "grid": "standard",
+      "frame": "l#S0, E1#"
+    },
+    {
+      "id": "trailing-newline",
+      "description": "Nothing may follow the final #",
+      "grid": "standard",
+      "frame": "l#S0#\n"
+    },
+    {
+      "id": "two-frames",
+      "description": "One frame at a time",
+      "grid": "standard",
+      "frame": "l#S0#l##"
+    },
+    {
+      "id": "index-outside-standard",
+      "description": "The last index is 197",
+      "grid": "standard",
+      "frame": "l#S198#"
+    },
+    {
+      "id": "index-outside-mini",
+      "description": "The last index is 131",
+      "grid": "mini",
+      "frame": "l#S132#"
+    },
+    {
+      "id": "duplicate-index",
+      "description": "The same LED twice",
+      "grid": "standard",
+      "frame": "l#S0,E0#"
+    },
+    {
+      "id": "flag-without-star",
+      "description": "The short form some clients send does not match the grammar",
+      "grid": "standard",
+      "frame": "~Dl#S0#"
+    },
+    {
+      "id": "empty-config",
+      "description": "A configuration needs a flag",
+      "grid": "standard",
+      "frame": "~*l#S0#"
+    },
+    {
+      "id": "non-ascii-digit",
+      "description": "Only ASCII digits are digits",
+      "grid": "standard",
+      "frame": "l#S١#"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+name: Hardware report
+description: Tell us how a real controller behaves
+title: "[hardware] "
+labels: [hardware-report]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Only test a controller you own or have permission to test. Too much
+        traffic can leave it unreachable until its power is removed.
+  - type: input
+    id: controller
+    attributes:
+      label: Controller
+      description: Model, version and approximate year. Say so if you do not know.
+      placeholder: Official LED controller, V5, bought in 2024
+    validations:
+      required: true
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options: [Standard (11 × 18), Mini (11 × 12), Other]
+    validations:
+      required: true
+  - type: textarea
+    id: bluetooth
+    attributes:
+      label: Bluetooth details
+      description: Advertised name, services, characteristics and their properties. Remove the device address.
+      render: text
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      description: Operating system, and the app or library you used
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What you sent and what happened
+      description: Exact frames, how often you sent them, and what the wall did
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Does this match the specification?
+      options: ["Yes", "No", The specification does not say]
+    validations:
+      required: true

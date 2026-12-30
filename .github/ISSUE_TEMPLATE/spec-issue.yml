@@ -1,0 +1,18 @@
+name: Problem in the specification
+description: Something is wrong, unclear or missing
+labels: [specification]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      placeholder: "4.4 Order and duplicates"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: If a fact is wrong, tell us how you know. Links are welcome.
+    validations:
+      required: true

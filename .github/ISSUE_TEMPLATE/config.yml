@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem with the Python library
+    url: https://github.com/ArcaneDiver/moonboard-ble-python/issues
+    about: Report it in the library's repository
+  - name: Problem with the TypeScript library
+    url: https://github.com/ArcaneDiver/moonboard-ble-js/issues
+    about: Report it in the library's repository
