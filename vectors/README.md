@@ -3,9 +3,10 @@
 Language-neutral test cases for implementations of the [specification](../SPEC.md).
 A JSON parser is all you need.
 
-Copy these files into your project from a tagged release and note which version
-you took. The files are dedicated to the public domain under
-[CC0 1.0](../LICENSES/CC0-1.0.txt), so you can do this without attribution.
+Add this repository to your project as a git submodule and pin it to a tagged
+release. If you prefer to copy the files, note which version you took: they are
+dedicated to the public domain under [CC0 1.0](../LICENSES/CC0-1.0.txt), so you can
+do this without attribution.
 
 Every file has a `spec_version`. Grids are named `standard` (18 rows) and `mini`
 (12 rows). Hold types are named `start`, `move`, `end`, `left`, `right`, `match`

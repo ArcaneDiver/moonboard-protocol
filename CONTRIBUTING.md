@@ -41,6 +41,6 @@ By contributing you agree to license your work under the
 3. Run `python3 tools/check_vectors.py`, which also checks that the versions
    agree.
 4. Tag the commit `vX.Y.Z` and create a GitHub release from the changelog entry.
-5. Update the copies of the vectors in the client libraries.
+5. Move the `spec` submodule of each client library to the new tag.
 
 [form]: https://github.com/ArcaneDiver/moonboard-protocol/issues/new?template=hardware-report.yml
