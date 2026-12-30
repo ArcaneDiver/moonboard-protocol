@@ -14,15 +14,6 @@ Before 1.0.0, minor versions may contain breaking changes.
 
 ## [Unreleased]
 
-### Added
-
-- How the official app is reported to negotiate the MTU and pace its writes.
-
-### Changed
-
-- The load limits are now stated for 20-byte chunks, the only size tested. Whether
-  they count writes or bytes is an open question.
-
 ## [0.1.0] - 2026-12-30
 
 First version.
@@ -32,6 +23,7 @@ First version.
 - Specification of the frame protocol for the Nordic UART controller.
 - Evidence levels for every claim, and a record of the hardware measurements.
 - Test vectors for addressing, encoding, parsing and pacing.
+- How the official app is reported to negotiate the MTU and pace its writes.
 
 [Unreleased]: https://github.com/ArcaneDiver/moonboard-protocol/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/ArcaneDiver/moonboard-protocol/releases/tag/v0.1.0
