@@ -249,6 +249,12 @@ hold: the controller finds the end of the frame by its final `#`.
   Write without response is what was used for the measurements in section 7. The
   RedBearLab characteristic is reported to accept only write with response **[R]**.
 
+The official app is reported not to limit itself to 20 bytes: it requests an MTU of
+242, writes chunks of the negotiated MTU minus 3 bytes, and falls back to 20 when the
+negotiation fails. After each write without response it pauses for 5 ms **[R]**
+([Boardsesh]). Which MTU a controller agrees to is **[U]**. An MTU above 23 shows
+that the link can carry larger chunks, not that the controller reads them whole.
+
 A sender MUST NOT abandon a frame half way through and carry on. The receiver
 would still be waiting for a `#`, would take the one in the next frame's `l#` as
 the end of the old frame, and would lose the new one. If a write fails part way
@@ -269,6 +275,10 @@ of 3 chunks at 6 frames per second ran for a minute, while frames of 6 chunks at
 3 frames per second lost the link after about 17 seconds. Sending bigger frames
 more slowly does not buy capacity, and neither does spreading the chunks over the
 frame period **[M]**.
+
+Every test used 20-byte chunks. Whether the limits count writes or bytes is
+therefore **[U]**: a controller that accepts larger chunks might draw more holds per
+frame at the same number of writes.
 
 These limits concern **streaming**. A single larger frame followed by silence, as
 when a climb is selected, is ordinary use. Very large frames are less certain.
@@ -354,11 +364,12 @@ for them.
    limits in section 7?
 2. What MTU does the official controller negotiate, and does it accept chunks
    larger than 20 bytes?
-3. What is the largest single frame that is drawn reliably?
-4. How do official controllers treat `L`, `R`, `M`, `F` and the flags?
-5. Does the RedBearLab family behave as reported?
-6. Does the controller ever send notifications?
-7. What happens when two clients write at the same time?
+3. If it does, do the limits in section 7 count writes or bytes?
+4. What is the largest single frame that is drawn reliably?
+5. How do official controllers treat `L`, `R`, `M`, `F` and the flags?
+6. Does the RedBearLab family behave as reported?
+7. Does the controller ever send notifications?
+8. What happens when two clients write at the same time?
 
 ## 12. References
 
@@ -372,8 +383,9 @@ for them.
 - [willslawrence/moonboard][willslawrence]: web client used with an official
   controller. Confirms 0-based indices and the three colours.
 - [Boardsesh MoonBoard specification][Boardsesh]: static analysis of the official
-  app. Source for the controller families other than Nordic UART and for the
-  syntax and order of the flags. Goes deeper than this document on the Pro family.
+  app. Source for the controller families other than Nordic UART, for the syntax
+  and order of the flags, and for the MTU and pacing used by the app. Goes deeper
+  than this document on the Pro family.
 - [boardhang/boardhang-app][boardhang]: web and iOS client. Source for the
   20-byte limit of DIY firmware and the RedBearLab write type.
 

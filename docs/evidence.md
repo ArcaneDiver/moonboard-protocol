@@ -59,7 +59,10 @@ those from the official app. Removing its power restored it.
   kept, so the table cannot be re-analysed.
 - **The MTU was not measured.** The client printed 23, but bleak returns 23 on
   Linux as a default when the value has not been read from BlueZ. What the tests do
-  show is that 20-byte chunks work.
+  show is that 20-byte chunks work. With BlueZ 5.62 or later, bleak reports the real
+  value as `max_write_without_response_size` on the characteristic.
+- **Only 20-byte chunks were tested.** The load results say nothing about frames sent
+  in fewer, larger writes.
 - **`l##` was used, not studied.** The test tools relied on it to blank the wall
   between phases. It was not recorded as a result of its own, so the specification
   tags it as corroborated and not as measured.
